@@ -27,23 +27,6 @@ else
     echo ">>> WARNING: dnsmasq.init not found or pattern changed, skipping patch" >&2
 fi
 
-# ==================== 5. 128G overlay 扩容 ====================
-echo ">>> Setting up overlay fstab..."
-mkdir -p files/etc/config
-cat > files/etc/config/fstab <<'EOF'
-config global
-	option anon_mount '1'
-	option run_fsck '0'
-
-config mount
-	option target '/overlay'
-	option device '/dev/mmcblk0p27'
-	option fstype 'ext4'
-	option options 'rw,noatime'
-	option enabled '1'
-	option enabled_fsck '0'
-EOF
-
 # ==================== 6. 定时关无线 + 定时重启 ====================
 echo ">>> Setting up cron jobs..."
 mkdir -p files/etc/crontabs
