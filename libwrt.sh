@@ -1,10 +1,12 @@
 #!/bin/bash
 set -e
+#!/bin/bash
+set -e
 
-# ==================== 1. 宿主机依赖 ====================
-echo ">>> Installing host dependencies..."
-apt-get update
-apt-get install -y cups libcups2-dev
+# 宿主机依赖 - 用 sudo 试试，不行就跳过（编译时可能会报 warning 但不致命）
+export DEBIAN_FRONTEND=noninteractive
+sudo apt-get update || true
+sudo apt-get install -y --no-install-recommends cups libcups2-dev
 
 # ==================== 2. Feeds ====================
 echo ">>> Updating feeds..."
