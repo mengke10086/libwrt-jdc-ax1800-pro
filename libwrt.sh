@@ -8,14 +8,15 @@ export DEBIAN_FRONTEND=noninteractive
 sudo apt-get update || true
 sudo apt-get install -y --no-install-recommends cups libcups2-dev
 
-# ==================== 2. Feeds ====================
+# ==================== 2 拉第三方源码 ====================
+echo ">>> Cloning printing packages..."
+git clone --depth=1 https://github.com/master-0123/openwrt-printing-packages package/printing-packages
+
+# ==================== 3. Feeds ====================
 echo ">>> Updating feeds..."
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 
-# ==================== 3. 拉第三方源码 ====================
-echo ">>> Cloning printing packages..."
-git clone --depth=1 https://github.com/master-0123/openwrt-printing-packages package/printing-packages
 
 # ==================== 4. dnsmasq hijack 补丁 ====================
 echo ">>> Patching dnsmasq hijack rule..."
