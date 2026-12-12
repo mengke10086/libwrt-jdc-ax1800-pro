@@ -11,12 +11,15 @@ sudo apt-get install -y --no-install-recommends cups libcups2-dev
 # ==================== 2 拉第三方源码 ====================
 echo ">>> Cloning printing packages..."
 git clone --depth=1 https://github.com/master-0123/openwrt-printing-packages package/printing-packages
-
+# ===== 新增：diskman 专用 parted Makefile（这步最关键）=====
+       mkdir -p package/parted
+       wget https://raw.githubusercontent.com/lisaac/luci-app-diskman/master/Parted.Makefile \
+         -O package/parted/Makefile
+         echo 'src-git fantastic_packages https://github.com/fantastic-packages/packages.git;master' >> feeds.conf.default
 # ==================== 3. Feeds ====================
 echo ">>> Updating feeds..."
 ./scripts/feeds update -a
 ./scripts/feeds install -a
-
 
 # ==================== 4. dnsmasq hijack 补丁 ====================
 echo ">>> Patching dnsmasq hijack rule..."
