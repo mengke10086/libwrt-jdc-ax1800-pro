@@ -10,7 +10,7 @@ echo 'src-git passwall2_luci https://github.com/Openwrt-Passwall/openwrt-passwal
 # passwall2 的依赖包源（xray/sing-box/shadowsocks-rust 等核心）
 echo 'src-git passwall2 https://github.com/Openwrt-Passwall/openwrt-passwall2.git;main' >> feeds.conf.default
 #git clone --depth=1 https://github.com/master-0123/openwrt-printing-packages package/printing-packages
-git clone --depth=1 https://git.mafyuh.dev/iv7777/luci-app-zerotier-plus.git package/luci-app-zerotier
+git clone --depth=1 https://github.com/iv7777/luci-app-zerotier-plus.git package/luci-app-zerotier-plus
 # ===== 新增：diskman 专用 parted Makefile（这步最关键）=====
        mkdir -p package/parted
        wget https://raw.githubusercontent.com/lisaac/luci-app-diskman/master/Parted.Makefile \
