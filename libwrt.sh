@@ -3,14 +3,10 @@ set -e
 #!/bin/bash
 set -e
 
-# 宿主机依赖 - 用 sudo 试试，不行就跳过（编译时可能会报 warning 但不致命）
-export DEBIAN_FRONTEND=noninteractive
-sudo apt-get update || true
-sudo apt-get install -y --no-install-recommends cups libcups2-dev
-
 # ==================== 2 拉第三方源码 ====================
-echo ">>> Cloning printing packages..."
-git clone --depth=1 https://github.com/master-0123/openwrt-printing-packages package/printing-packages
+#echo ">>> Cloning printing packages..."
+#git clone --depth=1 https://github.com/master-0123/openwrt-printing-packages package/printing-packages
+git clone --depth=1 https://git.mafyuh.dev/iv7777/luci-app-zerotier-plus.git package/luci-app-zerotier
 # ===== 新增：diskman 专用 parted Makefile（这步最关键）=====
        mkdir -p package/parted
        wget https://raw.githubusercontent.com/lisaac/luci-app-diskman/master/Parted.Makefile \
