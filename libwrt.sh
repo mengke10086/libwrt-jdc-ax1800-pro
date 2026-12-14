@@ -1,7 +1,5 @@
 #!/bin/bash
 set -e
-#!/bin/bash
-set -e
 
 # ==================== 2 拉第三方源码 ====================
 #echo ">>> Cloning printing packages..."
