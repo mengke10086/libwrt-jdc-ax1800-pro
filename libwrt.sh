@@ -30,3 +30,13 @@ if [ -n "$DNSMASQ_INIT" ] && grep -q 'redirect to :\$dns_port' "$DNSMASQ_INIT"; 
 else
     echo ">>> WARNING: dnsmasq.init not found or pattern changed, skipping patch" >&2
 fi
+# ==================== 默认中文 + 时区 ====================
+mkdir -p files/etc/uci-defaults
+cat > files/etc/uci-defaults/99-zhcn <<'EOF'
+#!/bin/sh
+# 设置 LuCI 默认语言为中文
+uci set luci.main.lang='zh_cn'
+uci commit luci
+exit 0
+EOF
+chmod +x files/etc/uci-defaults/99-zhcn
